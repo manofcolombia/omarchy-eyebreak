@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "manofcolombia.eyebreak",
+  "name": "Eye Break",
+  "version": "2.0.0",
+  "author": "manofcolombia",
+  "description": "Stretchly-style eye breaks: mini and long breaks, warnings, postpone, pause, natural breaks, ideas or fortunes, and stats",
+  "kinds": [
+    "service",
+    "bar-widget"
+  ],
+  "keepLoaded": true,
+  "entryPoints": {
+    "service": "Service.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Eye Break",
+    "description": "Countdown to the next eye break, with status, settings, and stats panel",
+    "category": "Info",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
