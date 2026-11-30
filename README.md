@@ -84,6 +84,15 @@ Pause state and 30 days of stats live in
 
 `node tests/schedule.test.js` covers the scheduling, settings, and stats logic.
 
+## Acknowledgements
+
+Inspired by [Stretchly](https://github.com/hovancik/stretchly) by Jan
+Hovancik: the mini/long break model, the default timings, the pre-break
+warning, postpone, strict mode, pause options, and natural breaks follow its
+design. No Stretchly code, text, sounds, or images are included; this plugin
+is an independent QML implementation. Stretchly is licensed under the BSD
+2-Clause License, which this plugin also uses.
+
 ## License
 
-MIT
+BSD 2-Clause. See [LICENSE](LICENSE).
