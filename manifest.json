@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "id": "manofcolombia.eyebreak",
-  "name": "Eye Break",
-  "version": "2.0.0",
+  "id": "io.github.manofcolombia.look-away",
+  "name": "Look Away",
+  "version": "2.1.0",
   "author": "manofcolombia",
-  "description": "Stretchly-style eye breaks: mini and long breaks, warnings, postpone, pause, natural breaks, ideas or fortunes, and stats",
+  "description": "Stretchly-style break reminders to rest your eyes and prevent eye strain: 20-20-20 mini breaks, long stretch breaks, pre-break warning, postpone, strict mode, pause, idle detection, break ideas or fortunes, and stats",
   "kinds": [
     "service",
     "bar-widget"
@@ -15,8 +15,8 @@
     "barWidget": "BarWidget.qml"
   },
   "barWidget": {
-    "displayName": "Eye Break",
-    "description": "Countdown to the next eye break, with status, settings, and stats panel",
+    "displayName": "Look Away",
+    "description": "Countdown to your next eye break, with status, settings, and stats",
     "category": "Info",
     "allowMultiple": false,
     "defaultSection": "right"

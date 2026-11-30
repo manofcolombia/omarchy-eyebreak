@@ -5,7 +5,7 @@ import Quickshell.Wayland
 import qs.Commons as Commons
 import "Schedule.js" as Schedule
 
-// Eye Break scheduler, modelled on Stretchly. Owns all state: settings
+// Look Away scheduler, modelled on Stretchly. Owns all state: settings
 // (normalized from the bar entry in shell.json), the break schedule, pause,
 // natural breaks, Do Not Disturb hold, and daily stats. The bar widget and
 // its panel only display this and call its methods.
@@ -18,7 +18,7 @@ Scope {
   // Injected by omarchy-shell.
   property var shell: null
   property var manifest: null
-  readonly property string pluginId: "manofcolombia.eyebreak"
+  readonly property string pluginId: "io.github.manofcolombia.look-away"
 
   readonly property string home: Quickshell.env("HOME")
   readonly property string stateDir: home + "/.local/state/" + pluginId
@@ -252,7 +252,7 @@ Scope {
   Process {
     id: prepare
     command: ["sh", "-c", "umask 077 && mkdir -p -- \"$1\" && { [ -e \"$1/data.json\" ] || : > \"$1/data.json\"; }",
-      "eyebreak-state", root.stateDir]
+      "look-away-state", root.stateDir]
     onExited: function(code) { if (code === 0) dataFile.path = root.stateDir + "/data.json" }
   }
 

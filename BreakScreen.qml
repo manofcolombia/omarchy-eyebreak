@@ -23,7 +23,7 @@ PanelWindow {
   exclusionMode: ExclusionMode.Ignore
   WlrLayershell.layer: WlrLayer.Overlay
   WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
-  WlrLayershell.namespace: "eyebreak"
+  WlrLayershell.namespace: "look-away"
   color: "transparent"
 
   Rectangle {

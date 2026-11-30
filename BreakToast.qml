@@ -23,7 +23,7 @@ PanelWindow {
   exclusionMode: ExclusionMode.Ignore
   WlrLayershell.layer: WlrLayer.Overlay
   WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
-  WlrLayershell.namespace: "eyebreak-toast"
+  WlrLayershell.namespace: "look-away-toast"
   color: "transparent"
   implicitWidth: card.implicitWidth
   implicitHeight: card.implicitHeight

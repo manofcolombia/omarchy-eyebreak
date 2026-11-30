@@ -1,6 +1,6 @@
 .pragma library
 
-// Pure scheduling, settings, and stats logic for Eye Break. No QML types, so
+// Pure scheduling, settings, and stats logic for Look Away. No QML types, so
 // it can be exercised directly with node (see tests/schedule.test.js).
 
 // Defaults follow Stretchly: a 20 s mini break every 10 min, and every third

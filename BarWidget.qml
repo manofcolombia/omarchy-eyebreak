@@ -4,11 +4,11 @@ import qs.Commons as Commons
 import qs.Ui
 import "Schedule.js" as Schedule
 
-// Bar icon + countdown for Eye Break, with a panel for status, settings, and
+// Bar icon + countdown for Look Away, with a panel for status, settings, and
 // stats. Left: panel · right: pause/resume · middle: break now.
 Panel {
   id: root
-  moduleName: "manofcolombia.eyebreak"
+  moduleName: "io.github.manofcolombia.look-away"
 
   readonly property var service: bar && bar.shell ? bar.shell.serviceFor(moduleName) : null
   readonly property bool paused: !!service && service.paused
