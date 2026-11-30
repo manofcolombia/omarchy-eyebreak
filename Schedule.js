@@ -63,10 +63,21 @@ function normalize(raw) {
   return out
 }
 
-// Only the values that differ from the defaults, for writing to shell.json.
-function diff(cfg) {
+// The user's shell.json entry with one setting changed and nothing else
+// touched: other keys, including ones this plugin doesn't know, keep their
+// exact values. A value equal to its default is removed rather than written.
+function withSetting(entry, key, value) {
   var out = {}
-  for (var key in DEFAULTS) if (cfg[key] !== DEFAULTS[key]) out[key] = cfg[key]
+  for (var k in (entry || {})) if (k !== "id") out[k] = entry[k]
+  if (value === DEFAULTS[key]) delete out[key]
+  else out[key] = value
+  return out
+}
+
+// The entry with only this plugin's own settings removed (Restore defaults).
+function withoutSettings(entry) {
+  var out = {}
+  for (var k in (entry || {})) if (k !== "id" && !(k in DEFAULTS)) out[k] = entry[k]
   return out
 }
 

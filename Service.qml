@@ -73,7 +73,12 @@ Scope {
 
   // ------------------------------------------------------------ settings
 
+  // The widget's shell.json entry exactly as written, so saving a panel
+  // change can leave everything else in it alone.
+  property var entry: ({})
+
   function configure(raw) {
+    entry = raw && typeof raw === "object" ? raw : {}
     var oldSlot = Schedule.slotMs(cfg)
     var wasOff = upcomingKind === ""
     cfg = Schedule.normalize(raw)
@@ -87,23 +92,20 @@ Scope {
     }
   }
 
-  // Change one setting from the panel and save it to shell.json, where only
-  // values that differ from the defaults are written.
+  // Settings are written to shell.json only from an explicit panel action,
+  // and only the key the user changed; defaults are left out of the file.
   function setSetting(key, value) {
-    var raw = Object.assign({}, cfg)
-    raw[key] = value
-    configure(raw)
-    persistSettings()
+    save(Schedule.withSetting(entry, key, value))
   }
 
   function restoreDefaults() {
-    configure({})
-    persistSettings()
+    save(Schedule.withoutSettings(entry))
   }
 
-  function persistSettings() {
+  function save(next) {
+    configure(next)
     if (shell && typeof shell.updateEntryInline === "function")
-      shell.updateEntryInline(pluginId, Schedule.diff(cfg))
+      shell.updateEntryInline(pluginId, next)
   }
 
   // ------------------------------------------------------------ schedule

@@ -17,13 +17,63 @@ with longer stretch breaks in between, then you go back to work.
 omarchy plugin add https://github.com/manofcolombia/omarchy-look-away.git --enable
 ```
 
-It goes on the right of the bar by default; pick another section when asked,
-or move it later with `omarchy bar move io.github.manofcolombia.look-away --section <section>`.
-Update with `omarchy plugin update io.github.manofcolombia.look-away`; remove with
-`omarchy plugin remove io.github.manofcolombia.look-away`.
+Omarchy asks which bar section to use; it defaults to the right. Move it later
+with `omarchy bar move io.github.manofcolombia.look-away --section <section>`, or by dragging it on the bar.
 
-Requires a current Omarchy (the Quickshell-based `omarchy-shell`). `pw-play`
-plays the end-of-break chime; `fortune-mod` is optional.
+## Update
+
+```bash
+omarchy plugin update io.github.manofcolombia.look-away
+```
+
+## Remove
+
+```bash
+omarchy plugin remove io.github.manofcolombia.look-away
+```
+
+This takes the widget off the bar (with its settings) and deletes the plugin
+folder. Your break stats and pause state are kept in a separate folder; delete
+them too with:
+
+```bash
+rm -rf ~/.local/state/io.github.manofcolombia.look-away
+```
+
+## Dependencies
+
+Required (a standard Omarchy install already has all of these):
+
+| Dependency | Package | Used for |
+|---|---|---|
+| Omarchy shell (Quickshell) | `omarchy`, `quickshell` | Runs the plugin |
+| `sh` | `bash` | Creating the stats folder, checking for `fortune` |
+| `pw-play` | `pipewire-audio` | End-of-break chime (Settings > Chime) |
+| `complete.oga` sound | `sound-theme-freedesktop` | The chime itself |
+
+`pipewire-audio` and `sound-theme-freedesktop` come with Omarchy's audio
+stack rather than directly with `omarchy`. If either is missing, breaks work
+as normal and only the chime is silent.
+
+Optional:
+
+| Dependency | Package | Used for |
+|---|---|---|
+| `fortune` | `fortune-mod` (Arch `extra`) | Fortunes as break ideas. Install with `sudo pacman -S fortune-mod`, or the button in Settings > Break ideas, which opens a terminal running that command so pacman can ask you to confirm |
+| `node` | `nodejs` | Running the tests only |
+
+## What it changes on your system
+
+- **`~/.config/omarchy/shell.json`**: only this widget's own entry, and only
+  when you change a setting or press Restore defaults in the panel. Just the
+  setting you changed is written (a value equal to its default is removed);
+  everything else in the entry and the file is left as you wrote it.
+- **`~/.local/state/io.github.manofcolombia.look-away/data.json`**: pause state and 30 days of
+  break stats.
+- It reads `~/.local/state/omarchy/notifications/quiet.json` to know when Do
+  Not Disturb is on.
+
+Nothing else on your system is written. The plugin makes no network requests.
 
 ## Using it
 
@@ -73,14 +123,9 @@ Example: `{ "id": "io.github.manofcolombia.look-away", "miniInterval": 20, "stri
 
 ## Fortune
 
-With `fortune-mod` installed (`omarchy pkg add fortune-mod`, or the button in
+With `fortune-mod` installed (`sudo pacman -S fortune-mod`, or the button in
 Settings > Break ideas), break ideas come from `fortune -s`. The Settings tab
 says whether it's installed and being used.
-
-## Data
-
-Pause state and 30 days of stats live in
-`~/.local/state/io.github.manofcolombia.look-away/data.json`.
 
 ## Tests
 

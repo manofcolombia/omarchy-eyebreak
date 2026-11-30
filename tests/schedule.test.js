@@ -1,7 +1,7 @@
 // node tests/schedule.test.js — loads Schedule.js (a QML JS library) in a sandbox.
 const fs = require("fs"), path = require("path"), vm = require("vm"), assert = require("assert")
 const src = fs.readFileSync(path.join(__dirname, "..", "Schedule.js"), "utf8").replace(".pragma library", "")
-const S = {}; vm.runInNewContext(src + "\nObject.assign(S, {DEFAULTS, normalize, diff, nextKind, slotMs, durationSec, notifySec, postponeMs, canPostpone, nextMorningMs, clock, barLabel, dayKey, parseData, record, lastDays, compliance, streak})", { S })
+const S = {}; vm.runInNewContext(src + "\nObject.assign(S, {DEFAULTS, normalize, withSetting, withoutSettings, nextKind, slotMs, durationSec, notifySec, postponeMs, canPostpone, nextMorningMs, clock, barLabel, dayKey, parseData, record, lastDays, compliance, streak})", { S })
 
 const d = S.normalize({})
 assert.deepStrictEqual(JSON.parse(JSON.stringify(d)), JSON.parse(JSON.stringify(S.DEFAULTS)))
@@ -9,7 +9,14 @@ assert.deepStrictEqual(JSON.parse(JSON.stringify(d)), JSON.parse(JSON.stringify(
 const n = S.normalize({ miniInterval: 0, miniDuration: "30", strict: "yes", longAfter: 999, naturalIdle: null })
 assert.strictEqual(n.miniInterval, 10); assert.strictEqual(n.miniDuration, 30)
 assert.strictEqual(n.strict, false); assert.strictEqual(n.longAfter, 2); assert.strictEqual(n.naturalIdle, 5)
-assert.deepStrictEqual(JSON.parse(JSON.stringify(S.diff(S.normalize({ miniInterval: 20 })))), { miniInterval: 20 })
+// Saving a panel change touches only that key (checklist: no overwriting user config)
+const plain = (o) => JSON.parse(JSON.stringify(o))
+const entry = { id: "x", miniInterval: 0, note: "mine", strict: "yes" }
+assert.deepStrictEqual(plain(S.withSetting(entry, "sounds", false)), { miniInterval: 0, note: "mine", strict: "yes", sounds: false })
+assert.deepStrictEqual(plain(S.withSetting({ miniInterval: 20 }, "miniInterval", 10)), {})   // back to default: removed
+assert.deepStrictEqual(plain(S.withSetting(undefined, "longAfter", 6)), { longAfter: 6 })
+assert.deepStrictEqual(plain(S.withoutSettings(entry)), { note: "mine" })            // restore defaults keeps foreign keys
+assert.strictEqual(entry.note, "mine"); assert.strictEqual(entry.sounds, undefined)   // input not mutated
 
 // Stretchly cadence: mini, mini, long
 assert.strictEqual(S.nextKind(d, 0), "mini"); assert.strictEqual(S.nextKind(d, 1), "mini"); assert.strictEqual(S.nextKind(d, 2), "long")

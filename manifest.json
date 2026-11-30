@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.manofcolombia.look-away",
   "name": "Look Away",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "author": "manofcolombia",
   "description": "Stretchly-style break reminders to rest your eyes and prevent eye strain: 20-20-20 mini breaks, long stretch breaks, pre-break warning, postpone, strict mode, pause, idle detection, break ideas or fortunes, and stats",
   "kinds": [

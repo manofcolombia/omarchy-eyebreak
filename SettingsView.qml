@@ -85,8 +85,9 @@ Flickable {
         foreground: root.fg
         fontFamily: root.ff
         text: root.strings.t("settings.fortuneInstall")
-        // Fixed command; the panel re-checks for fortune when it next opens.
-        onClicked: if (root.bar) root.bar.run("omarchy-launch-floating-terminal-with-presentation 'omarchy-pkg-add fortune-mod'")
+        // The panel re-checks for fortune when it next opens.
+        // Fixed command. pacman lists the package and asks [Y/n] before installing.
+        onClicked: if (root.bar) root.bar.run("omarchy-launch-floating-terminal-with-presentation 'sudo pacman -S --needed fortune-mod'")
       }
     }
 
